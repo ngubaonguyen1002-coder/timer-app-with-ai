@@ -257,3 +257,72 @@ body {
   .chat-toggle-btn { right: 1rem; bottom: 1rem; }
   .chat-window { right: 1rem; bottom: 4.5rem; }
 }
+
+/* Hiệu ứng nền (canvas) nằm dưới nội dung */
+.fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.timer-page { position: relative; z-index: 1; }
+ 
+/* Nút viền (dùng cho Reset, chọn nhanh, không gian, tập trung, lofi) */
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--hover); }
+.preset-btn.is-active, .scene-btn.is-active { background: var(--ink); color: #fff; }
+ 
+.presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+ 
+/* Các thẻ chức năng */
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  width: min(64rem, 100%);
+  margin-top: 1.5rem;
+  text-align: left;
+}
+.panel-card {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+.panel-title {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 0 0 0.75rem; font-size: 1rem; font-weight: 500; text-transform: lowercase;
+}
+.panel-msg { min-height: 1.25rem; margin-top: 0.5rem; font-size: 0.8rem; color: var(--muted); }
+ 
+/* Không gian */
+.scene-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.scene-btn { padding: 0.5rem 0.75rem; text-align: left; }
+ 
+/* Âm thanh */
+.ambient-mixer { display: grid; gap: 0.5rem; }
+.mixer-row { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: 0.5rem; font-size: 0.875rem; text-transform: lowercase; }
+.mixer-row input { width: 100%; accent-color: var(--ink); }
+.lofi-row { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 0.75rem; border-top: var(--border); text-transform: lowercase; }
+ 
+/* Việc cần làm */
+.todo-count { font-family: var(--font-mono); font-size: 0.8rem; border: var(--border); border-radius: 999px; padding: 0 0.5rem; }
+.todo-form { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+.todo-input, .quick-notes {
+  font-size: 0.9rem; background: var(--surface); color: var(--ink);
+  border: var(--border); border-radius: var(--radius-md); padding: 0.5rem 0.75rem;
+}
+.todo-input { flex: 1; min-width: 0; font-family: var(--font-mono); }
+.todo-input:focus-visible, .quick-notes:focus-visible { outline: 3px solid rgba(17, 17, 17, 0.35); outline-offset: 2px; }
+.todo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; max-height: 10rem; overflow-y: auto; }
+.todo-item { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.9rem; }
+.todo-label { display: flex; align-items: center; gap: 0.5rem; min-width: 0; cursor: pointer; }
+.todo-label input { accent-color: var(--ink); }
+.todo-item.is-done span { text-decoration: line-through; color: var(--muted); }
+.todo-del { background: transparent; border: none; color: var(--muted); cursor: pointer; padding: 0.25rem 0.5rem; border-radius: var(--radius-sm); }
+.todo-del:hover { background: var(--hover); color: var(--ink); }
+ 
+/* Ghi chú */
+.quick-notes { width: 100%; height: 7rem; resize: none; font-family: var(--font-sans); }
+ 
+/* Chế độ tập trung: ẩn mọi thứ có class hide-in-focus */
+.focus-mode .hide-in-focus { display: none !important; }
+.focus-exit-btn { position: fixed; top: 1rem; right: 1rem; z-index: 60; }
+ 
+
