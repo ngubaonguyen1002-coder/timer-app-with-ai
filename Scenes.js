@@ -1,10 +1,10 @@
 // ===== Không gian (đổi màu nền) + hiệu ứng canvas: mưa / sao / đom đóm =====
 
 const SCENES = [
-  { id: "cozy",   name: "phòng ấm cúng", bg: null,      fx: "none" },       // null = dùng màu --bg trong styles.css
-  { id: "rain",   name: "mưa café",      bg: "#C9D3DC", fx: "rain" },
-  { id: "stars",  name: "đêm sao",       bg: "#D9D3E8", fx: "stars" },
-  { id: "forest", name: "rừng đom đóm",  bg: "#CFE0C3", fx: "fireflies" }
+    { id: "meadow", name: "đồng cỏ",      bg: null,      fx: "none" },       // null = dùng ảnh background.jpg
+  { id: "rain",   name: "mưa café",      bg: "#3E4C59", fx: "rain" },
+  { id: "stars",  name: "đêm sao",       bg: "#2B2A4C", fx: "stars" },
+  { id: "forest", name: "rừng đom đóm",  bg: "#23402B", fx: "fireflies" }
 ];
 
 const sceneButtons = document.getElementById("sceneButtons");
@@ -52,8 +52,7 @@ function setEffect(fx) {
 
 function drawRain() {
   ctx2d.clearRect(0, 0, canvas.width, canvas.height);
-  ctx2d.strokeStyle = "rgba(17, 17, 17, 0.25)";
-  ctx2d.lineWidth = 1;
+  ctx2d.strokeStyle = "rgba(255, 255, 255, 0.35)";  ctx2d.lineWidth = 1;
   ctx2d.beginPath();
   particles.forEach(p => {
     ctx2d.moveTo(p.x, p.y);
@@ -70,9 +69,9 @@ function drawDots() {
   particles.forEach(p => {
     ctx2d.beginPath();
     ctx2d.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-    ctx2d.fillStyle = currentFx === "fireflies"
-      ? `rgba(217, 119, 6, ${p.alpha})`
-      : `rgba(17, 17, 17, ${p.alpha * 0.6})`;
+        ctx2d.fillStyle = currentFx === "fireflies"
+      ? `rgba(251, 191, 36, ${p.alpha})`
+      : `rgba(255, 255, 255, ${p.alpha * 0.8})`;
     ctx2d.fill();
     p.alpha += p.speed * p.dir;
     if (p.alpha >= 0.8 || p.alpha <= 0.1) p.dir *= -1;
@@ -81,9 +80,14 @@ function drawDots() {
 }
 
 function setScene(scene) {
-  const root = document.documentElement;
-  if (scene.bg) root.style.setProperty("--bg", scene.bg);
-  else root.style.removeProperty("--bg");
+   const root = document.documentElement;
+  if (scene.bg) {
+    root.style.setProperty("--bg", scene.bg);
+    root.style.setProperty("--bg-image", "none");   // không gian màu: tắt ảnh nền
+  } else {
+    root.style.removeProperty("--bg");
+    root.style.removeProperty("--bg-image");        // không gian mặc định: dùng ảnh background.jpg
+  }
   Array.from(sceneButtons.children).forEach(b => b.classList.toggle("is-active", b.dataset.id === scene.id));
   setEffect(scene.fx);
   try { localStorage.setItem("study-scene", scene.id); } catch (e) {}
