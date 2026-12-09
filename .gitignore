@@ -7,6 +7,4 @@ backend/*.pyc
 backend/.venv/
 backend/venv/
 backend/.env
-
-# Trường hợp lỡ tạo .env ở thư mục gốc
 .env
